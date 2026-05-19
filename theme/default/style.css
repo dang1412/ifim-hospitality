@@ -1,0 +1,244 @@
+/* ================= CÀI ĐẶT CHUNG (DEFAULT DARK THEME) ================= */
+:root {
+    --accent: #f97316; /* Màu cam iFIM */
+    --bg-overlay: rgba(0, 0, 0, 0.5);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body, html {
+    width: 100% !important;
+    height: 100% !important;
+    margin: 0;
+    padding: 0;
+    overflow: hidden !important; /* Khóa chết chống cuộn */
+    font-family: 'Urbanist', sans-serif;
+    background-color: #0f172a;
+    color: #ffffff;
+}
+
+/* ================= HÌNH NỀN ================= */
+.dashboard-container {
+    position: relative;
+    justify-content: space-between;
+    padding: 3vh 5vw; /* Cân bằng lại khoảng cách các lề */
+    height: 100vh !important;
+    max-height: 100vh !important;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    font-size: 14px !important; /* Ép cỡ chữ gốc để fix lỗi Mibox */
+}
+
+/* Lớp trượt ảnh nền */
+#bg-slider {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; background: #000;
+}
+.slide-item {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background-size: cover; background-position: center; opacity: 0; transition: opacity 2s ease-in-out;
+}
+.slide-item.active { opacity: 1; }
+
+.dashboard-overlay {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(to right, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0.3) 50%, rgba(0, 0, 0, 0.7) 100%);
+    z-index: 1;
+}
+
+.content-wrapper { position: relative; z-index: 2; display: flex; flex-direction: column; flex-grow: 1; }
+
+/* ================= HEADER ================= */
+.header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 40px; }
+
+.brand-name { font-family: 'Poppins', sans-serif; font-size: 1.6rem; font-weight: 700; line-height: 1.2; }
+.brand-name span { color: var(--accent); }
+.brand-sub { font-size: 0.85rem; color: #cbd5e1; }
+
+.header-right { text-align: right; }
+.ifim-brand { font-family: 'Poppins', sans-serif; font-size: 1.8rem; font-weight: 700; margin-bottom: 5px; }
+.ifim-brand span { color: var(--accent); }
+.datetime-display { font-size: 1rem; color: #f8fafc; font-weight: 300; }
+
+/* ================= LỜI CHÀO ================= */
+.welcome-section { flex-grow: 1; display: flex; flex-direction: column; justify-content: center; margin-bottom: 10px; }
+.greeting { font-size: 1.1rem; font-weight: 300; color: #cbd5e1; margin-bottom: 5px; }
+.guest-name { font-family: 'Poppins', sans-serif; font-size: 2.7rem; font-weight: 700; line-height: 1.1; margin-bottom: 5px; text-shadow: 0 4px 10px rgba(0,0,0,0.5); }
+.wish-text { font-size: 1rem; font-weight: 300; max-width: 350px; color: #f1f5f9; line-height: 1.4; opacity: 0.85; }
+
+/* ================= CÁC NÚT DỊCH VỤ ================= */
+.services-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; margin-bottom: 25px; }
+
+.service-card {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 16px;
+    height: 22vh !important; /* <--- KHÓA CHẾT CHIỀU CAO: Bằng đúng 1/4 màn hình */
+    padding: 15px 15px;      /* Thu nhỏ padding lại */
+    color: #ffffff;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Căn giữa ruột nút theo chiều dọc */
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    outline: none;
+    cursor: pointer;
+}
+
+/* Viền dưới nổi bật cho các nút */
+.card-red { border-bottom: 4px solid #ef4444; }
+.card-green { border-bottom: 4px solid #22c55e; }
+.card-orange { border-bottom: 4px solid #f97316; }
+.card-blue { border-bottom: 4px solid #3b82f6; }
+
+.service-card i { font-size: 1.5rem; margin-bottom: 5px; }
+.card-red i { color: #ef4444; }
+.card-green i { color: #22c55e; }
+.card-orange i { color: #f97316; }
+.card-blue i { color: #3b82f6; }
+
+.service-card h3 { font-family: 'Poppins', sans-serif; font-size: 1.2rem; margin-bottom: 3px; font-weight: 600; }
+.service-card p { font-size: 0.75rem; color: #cbd5e1; font-weight: 300; opacity: 0.8; }
+
+.service-card:focus, .service-card:hover {
+    transform: translateY(-10px) scale(1.05);
+    background: rgba(255, 255, 255, 0.25);
+    border-color: #ffffff;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+    z-index: 10;
+}
+
+/* ================= FOOTER ================= */
+.footer { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(255,255,255,0.2); padding-top: 10px; }
+.footer-info { display: flex; gap: 30px; font-size: 1.1rem; font-weight: 600; }
+.footer-info i { color: var(--accent); margin-right: 8px; }
+.footer-wish { font-style: italic; color: #94a3b8; text-align: right; }
+
+/* ================= NÚT QUẢN LÝ PREMIUM (WEB/MOBILE) ================= */
+#hosp-manage-btn {
+    background: linear-gradient(135deg, #f97316, #ea580c) !important; /* Cam gradient iFIM siêu sang */
+    color: #ffffff !important;
+    padding: 6px 16px !important;
+    font-size: 0.85rem !important;
+    font-weight: 700 !important;
+    border-radius: 50px !important;
+    text-decoration: none !important;
+    display: none; /* Mặc định ẩn, JS của Khôi sẽ tự lật thành inline-block */
+    align-items: center;
+    gap: 6px; /* Khoảng cách giữa icon và chữ */
+    border: 1px solid rgba(255, 255, 255, 0.15) !important;
+    box-shadow: 0 4px 15px rgba(249, 115, 22, 0.35) !important; /* Đổ bóng phát quang màu cam */
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1) !important; /* Hiệu ứng mượt mà */
+}
+
+/* Hiệu ứng khi di chuột hoặc chạm trên điện thoại */
+#hosp-manage-btn:hover {
+    transform: translateY(-2px) scale(1.03); /* Nhấc nhẹ nút lên */
+    box-shadow: 0 6px 20px rgba(249, 115, 22, 0.55) !important; /* Bóng sáng mạnh hơn */
+    background: linear-gradient(135deg, #ff8833, #f97316) !important; /* Nền sáng rực lên */
+}
+
+/* Hiệu ứng chuyển động riêng cho Icon bánh răng/tasks */
+#hosp-manage-btn i {
+    transition: transform 0.4s ease;
+}
+
+#hosp-manage-btn:hover i {
+    transform: rotate(45deg); /* Xoay nhẹ icon 45 độ khi hover trông cực kỳ tương tác */
+}
+
+/* ================= RESPONSIVE CHO MOBILE (Tự động áp dụng trên Smartphone) ================= */
+@media (max-width: 768px) {
+    /* Giải phóng khung hình, cho phép cuộn dọc mượt mà trên điện thoại */
+    .dashboard-container { 
+        padding: 25px 20px; 
+        justify-content: flex-start; 
+        overflow-y: auto !important; 
+        height: auto !important; 
+        min-height: 100vh; 
+    }
+    
+    .dashboard-overlay { 
+        background: rgba(0, 0, 0, 0.7); 
+    }
+    
+    /* 1. SỬA LỖI HEADER: Xếp dọc các thành phần, gỡ bỏ hoàn toàn absolute gây đè chữ */
+    .header { 
+        flex-direction: column !important; 
+        gap: 12px; 
+        align-items: flex-start !important; 
+        text-align: left; 
+        margin-bottom: 25px; 
+    }
+    
+    .header-right { 
+        position: relative !important; /* Triệt tiêu hoàn toàn lệnh ghim của TV Box */
+        top: auto !important; 
+        right: auto !important; 
+        text-align: left !important; 
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+    }
+    
+    .brand-name { font-size: 1.4rem !important; }
+    .brand-sub { font-size: 0.85rem !important; }
+    .ifim-brand { font-size: 1.4rem !important; margin-bottom: 2px; }
+    .datetime-display { font-size: 0.85rem !important; }
+
+    /* 2. CÂN ĐỐI LẠI KHU VỰC LỜI CHÀO (ĐỔI TỪ CĂN GIỮA SANG CĂN TRÁI CHO SANG) */
+    .welcome-section { 
+        text-align: left; 
+        align-items: flex-start; 
+        margin-bottom: 25px; 
+        flex-grow: 0; 
+    }
+    .greeting { font-size: 1.1rem !important; }
+    .guest-name { font-size: 2.5rem !important; margin-bottom: 5px; }
+    .wish-text { font-size: 1rem !important; max-width: 100%; }
+
+    /* 3. TRỊ DỨT ĐIỂM BOX DÀY: Ép đè chiều cao vh của bản TV */
+    .services-grid { grid-template-columns: 1fr; gap: 12px; margin-bottom: 20px; }
+    
+    .service-card { 
+        flex-direction: row !important; 
+        align-items: center !important; 
+        justify-content: flex-start !important; 
+        padding: 12px 18px !important; /* Thu nhỏ padding giúp card dẹt mỏng chuẩn app di động */
+        height: auto !important;       /* <--- BẮT BUỘC: Ép đè lại 22vh !important của bản TV */
+        text-align: left !important;
+        border-radius: 14px !important;
+        
+        /* Chuyển đổi thiết kế viền: Bỏ viền đáy của TV, chuyển sang viền trái thanh lịch */
+        border-bottom-width: 0 !important; 
+        border-left-width: 4px !important; 
+    }
+    
+    /* Cấu trúc lại Icon nằm gọn bên trái chữ */
+    .service-card i { 
+        margin-bottom: 0 !important; 
+        margin-right: 15px !important; 
+        font-size: 1.6rem !important; 
+        width: 35px; 
+        text-align: center; 
+    }
+    
+    .card-text { text-align: left !important; }
+    .service-card h3 { font-size: 1.1rem !important; margin-bottom: 2px !important; }
+    .service-card p { display: block !important; font-size: 0.8rem !important; opacity: 0.8; color: #cbd5e1; }
+
+    /* 4. ĐỊNH HÌNH LẠI CHÂN TRANG FOOTER */
+    .footer { 
+        flex-direction: column; 
+        gap: 10px; 
+        align-items: flex-start; 
+        text-align: left; 
+        padding-top: 15px; 
+        padding-bottom: 15px; 
+    }
+    .footer-info { flex-direction: column; gap: 4px; font-size: 0.9rem; }
+    .footer-wish { text-align: left; font-size: 0.85rem; width: 100%; display: block !important; }
+}

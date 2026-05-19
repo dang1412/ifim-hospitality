@@ -1,0 +1,31 @@
+# PHP / Composer
+/vendor/
+composer.phar
+composer.lock
+
+# Env / secrets
+.env
+.env.*
+*.pem
+*.key
+
+# Logs
+*.log
+error_log
+
+# Uploads (managed outside the module)
+pictures/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# PHP cache
+*.cache
